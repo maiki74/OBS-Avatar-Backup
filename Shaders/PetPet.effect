@@ -1,0 +1,52 @@
+uniform texture2d paw_art < string widget_type = "file"; >;
+uniform texture2d paw_motion < string widget_type = "file"; >;
+uniform float redeem_offset = 0.0;
+uniform float paw_size <
+    string label = "Tamanho da luva (px)";
+    string widget_type = "slider";
+    float minimum = 120.0;
+    float maximum = 290.0;
+    float step = 1.0;
+> = 213.0;
+
+sampler_state paw_sampler {
+    Filter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+float2 unrotate_paw(float2 p, float angle)
+{
+    float c = cos(angle), s = sin(angle);
+    return float2(c * p.x + s * p.y, -s * p.x + c * p.y);
+}
+
+float4 mainImage(VertData v_in) : TARGET
+{
+    float clock = elapsed_time_enable + redeem_offset;
+    float key = (saturate(clock / 7.2) * 432.0 + 0.5) / 433.0;
+    float3 head = paw_motion.Sample(paw_sampler, float2(key, 0.125)).rgb;
+    float3 palm = paw_motion.Sample(paw_sampler, float2(key, 0.375)).rgb;
+    float opacity = paw_motion.Sample(paw_sampler, float2(key, 0.625)).g;
+    float2 torso = paw_motion.Sample(paw_sampler, float2(key, 0.875)).rg;
+    float2 pixel = v_in.uv / uv_pixel_interval;
+    float2 neck = float2(364.0, 449.0);
+    float settle = (1.0 - smoothstep(6.87, 7.2, clock)) * smoothstep(0.55, 1.35, clock);
+    float2 shift_head = lerp(float2(-54.0, -60.0), float2(54.0, 42.0), head.rg) * settle;
+    float2 shift_torso = lerp(float2(-54.0, -42.0), float2(54.0, 42.0), torso) * settle;
+    float2 shift = lerp(shift_head, shift_torso, 0.75 * saturate((pixel.y - 440.0) / 120.0));
+    float2 avatar_pixel = neck + unrotate_paw(pixel - neck - shift, lerp(-0.25, 0.25, head.b) * settle);
+    float2 art_size = 1.0 / uv_pixel_interval;
+    float4 avatar = (avatar_pixel.x < 0.0 || avatar_pixel.x >= art_size.x - 1.0 ||
+                     avatar_pixel.y < 0.0 || avatar_pixel.y >= art_size.y - 1.0)
+        ? float4(0.0, 0.0, 0.0, 0.0)
+        : image.Sample(textureSampler, avatar_pixel * uv_pixel_interval);
+
+    float2 hand = lerp(float2(120.0, -180.0), float2(550.0, 230.0), palm.rg);
+    float2 size = paw_size * float2(1.0, 0.68);
+    float2 glove_uv = unrotate_paw(pixel - hand, lerp(-0.55, 0.55, palm.b)) / size + float2(0.48, 0.79);
+    if (glove_uv.x < 0.0 || glove_uv.x > 1.0 || glove_uv.y < 0.0 || glove_uv.y > 1.0)
+        return avatar;
+    float4 glove = paw_art.Sample(textureSampler, glove_uv) * opacity;
+    return glove + avatar * (1.0 - glove.a);
+}

@@ -1,0 +1,216 @@
+{
+  "inputs": [
+    {
+      "settings": {
+        "anim_reset_2": false,
+        "smoothness": 0.9,
+        "audio_source": "@MIC",
+        "file1": "@/PetPet/avatar-sorriso-leve-padded.png",
+        "file2": "@/PetPet/avatar-padded.webp",
+        "threshold": -38.7,
+        "linear_alpha": false,
+        "unload": false,
+        "anim_reset_1": false
+      },
+      "filters": [
+        {
+          "settings": {
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "face_colors": "@/Rosto meme/rosto-cores.png",
+            "face_duration": 120.0,
+            "face_mask": "@/Rosto meme/rosto-mascara.png",
+            "from_file": false,
+            "override_entire_effect": false,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "Rosto meme",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Rosto meme.effect"
+        },
+        {
+          "settings": {
+            "audio_source": "@MIC",
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "eye_art": "@/Resgate Olhos/olhos-contorno.png",
+            "eye_pupils": "@/Resgate Olhos/olhos-pupilas.png",
+            "from_file": false,
+            "override_entire_effect": false,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "Olhos saltados - sem pausa",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Olhos saltados - sem pausa.effect"
+        },
+        {
+          "settings": {
+            "contrast": -0.2,
+            "hue_shift": 0.0,
+            "saturation": 0.12
+          },
+          "enabled": true,
+          "name": "Correção de cor",
+          "kind": "color_filter_v2"
+        },
+        {
+          "settings": {
+            "audio_source": "@MIC",
+            "bounce_elasticity": 0.038,
+            "bounce_height": 22,
+            "bounce_speed": 3.9,
+            "expand_top": 22,
+            "from_file": false,
+            "idle_body": 49.0,
+            "idle_height": 11.5,
+            "idle_inhale": 49.0,
+            "idle_on": true,
+            "idle_period": 1.7,
+            "override_entire_effect": false,
+            "shake_hz": 9,
+            "shake_on": true,
+            "shake_px": 3,
+            "voice_threshold": -54
+          },
+          "enabled": true,
+          "name": "Bouncy leve",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Bouncy leve.effect"
+        },
+        {
+          "settings": {
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "from_file": false,
+            "override_entire_effect": false,
+            "paw_art": "@/PetPet/luva.png",
+            "paw_motion": "@/PetPet/movimento.png",
+            "paw_size": 213,
+            "redeem_offset": 0,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "PetPet",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/PetPet.effect"
+        }
+      ],
+      "name": "Image Reaction",
+      "kind": "image_reaction_source"
+    },
+    {
+      "settings": {
+        "anim_reset_2": false,
+        "smoothness": 0.9,
+        "audio_source": "@MIC",
+        "file1": "@/PetPet/avatar-sorriso-leve-padded.png",
+        "file2": "@/PetPet/avatar-padded.webp",
+        "threshold": -38.7,
+        "linear_alpha": false,
+        "unload": false,
+        "anim_reset_1": false
+      },
+      "filters": [
+        {
+          "settings": {
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "face_colors": "@/Rosto meme/rosto-cores.png",
+            "face_duration": 120.0,
+            "face_mask": "@/Rosto meme/rosto-mascara.png",
+            "from_file": false,
+            "override_entire_effect": false,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "Rosto meme",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Rosto meme.effect"
+        },
+        {
+          "settings": {
+            "audio_source": "@MIC",
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "eye_art": "@/Resgate Olhos/olhos-contorno.png",
+            "eye_pupils": "@/Resgate Olhos/olhos-pupilas.png",
+            "from_file": false,
+            "override_entire_effect": false,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "Olhos saltados - sem pausa",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Olhos saltados - sem pausa.effect"
+        },
+        {
+          "settings": {
+            "contrast": -0.2,
+            "hue_shift": 0.0,
+            "saturation": 0.12
+          },
+          "enabled": true,
+          "name": "Correção de cor",
+          "kind": "color_filter_v2"
+        },
+        {
+          "settings": {
+            "audio_source": "@MIC",
+            "bounce_elasticity": 0.038,
+            "bounce_height": 22,
+            "bounce_speed": 3.9,
+            "expand_top": 22,
+            "from_file": false,
+            "idle_body": 49.0,
+            "idle_height": 11.5,
+            "idle_inhale": 49.0,
+            "idle_on": true,
+            "idle_period": 1.7,
+            "override_entire_effect": false,
+            "shake_hz": 9,
+            "shake_on": true,
+            "shake_px": 3,
+            "voice_threshold": -54
+          },
+          "enabled": true,
+          "name": "Bouncy leve",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/Bouncy leve.effect"
+        },
+        {
+          "settings": {
+            "expand_bottom": 0,
+            "expand_left": 0,
+            "expand_right": 0,
+            "expand_top": 0,
+            "from_file": false,
+            "override_entire_effect": false,
+            "paw_art": "@/PetPet/luva.png",
+            "paw_motion": "@/PetPet/movimento.png",
+            "paw_size": 213,
+            "redeem_offset": 0,
+            "redeem_started_ns": 0
+          },
+          "enabled": false,
+          "name": "PetPet",
+          "kind": "shader_filter",
+          "shader_file": "Shaders/PetPet.effect"
+        }
+      ],
+      "name": "Image Reaction 2",
+      "kind": "image_reaction_source"
+    }
+  ]
+}

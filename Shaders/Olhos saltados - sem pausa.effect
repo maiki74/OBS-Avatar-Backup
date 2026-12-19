@@ -1,0 +1,28 @@
+uniform texture2d eye_art < string widget_type = "file"; >;
+uniform texture2d eye_pupils < string widget_type = "file"; >;
+uniform float audio_magnitude;
+uniform float audio_peak;
+uniform float redeem_offset = 0.0;
+
+float4 over_layer(float4 base, float4 layer)
+{
+    return layer + base * (1.0 - layer.a);
+}
+
+float4 mainImage(VertData v_in) : TARGET
+{
+    float4 base = image.Sample(textureSampler, v_in.uv);
+    float2 pixel = v_in.uv / uv_pixel_interval;
+    float2 center = pixel.x < 350.0 ? float2(271.0, 291.0) : float2(429.0, 291.0);
+    float t = saturate((elapsed_time_enable + redeem_offset) / 0.24);
+    float pop = max(0.025, 1.0 - pow(1.0 - t, 3.0) + 0.10 * sin(t * 3.14159265));
+    float2 q = (pixel - center) / pop + center;
+    if ((pixel.x < 350.0 && q.x >= 350.0) ||
+        (pixel.x >= 350.0 && q.x < 350.0)) return base;
+    float4 art = eye_art.Sample(textureSampler, q * uv_pixel_interval);
+    float voice = smoothstep(0.34, 0.60, max(audio_magnitude, audio_peak * 0.94));
+    float2 motion = float2(2.0 * sin(elapsed_time * 5.4),
+                           29.0 * sin(elapsed_time * 26.3894)) * voice;
+    float4 pupil = eye_pupils.Sample(textureSampler, (q - motion) * uv_pixel_interval);
+    return over_layer(over_layer(base, art), pupil);
+}

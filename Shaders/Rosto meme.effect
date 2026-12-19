@@ -1,0 +1,17 @@
+uniform texture2d face_colors < string widget_type = "file"; >;
+uniform texture2d face_mask < string widget_type = "file"; >;
+uniform float face_duration = 60.0;
+uniform float redeem_offset = 0.0;
+
+float4 mainImage(VertData v_in) : TARGET
+{
+    float4 base = image.Sample(textureSampler, v_in.uv);
+    float4 face = face_colors.Sample(textureSampler, v_in.uv);
+    float mask = face_mask.Sample(textureSampler, v_in.uv).r;
+    float elapsed = elapsed_time_enable + redeem_offset;
+    float fade_in = smoothstep(0.0, 0.15, elapsed);
+    float fade_out = 1.0 - smoothstep(max(0.15, face_duration - 0.2),
+                                     face_duration, elapsed);
+    float strength = mask * fade_in * fade_out;
+    return float4(lerp(base.rgb, face.rgb, strength), base.a);
+}

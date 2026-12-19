@@ -1,0 +1,104 @@
+uniform texture2d previous_output;
+uniform float audio_peak;
+uniform float audio_magnitude;
+uniform bool shake_on <
+    string label = "Tremer ao falar";
+> = true;
+uniform float bounce_height <
+    string label = "Altura do pulo (px)";
+    string widget_type = "slider";
+    float minimum = 0.000;
+    float maximum = 22.000;
+    float step = 0.500;
+> = 22.000;
+
+uniform float bounce_speed <
+    string label = "Ritmo (pulos por segundo)";
+    string widget_type = "slider";
+    float minimum = 0.800;
+    float maximum = 4.000;
+    float step = 0.100;
+> = 3.900;
+
+uniform float bounce_elasticity <
+    string label = "Elasticidade";
+    string widget_type = "slider";
+    float minimum = 0.000;
+    float maximum = 0.040;
+    float step = 0.001;
+> = 0.038;
+
+uniform float voice_threshold <
+    string label = "Sensibilidade da voz (dB)";
+    string widget_type = "slider";
+    float minimum = -55.000;
+    float maximum = -28.000;
+    float step = 0.500;
+> = -54.000;
+
+uniform bool idle_on <
+    string label = "Ativar respiração";
+> = true;
+uniform float idle_height <
+    string label = "Intensidade da respiração (px)";
+    string widget_type = "slider";
+    float minimum = 0.000;
+    float maximum = 22.000;
+    float step = 0.500;
+> = 14.000;
+
+uniform float idle_period <
+    string label = "Duração do ciclo (s)";
+    string widget_type = "slider";
+    float minimum = 1.000;
+    float maximum = 10.000;
+    float step = 0.100;
+> = 3.400;
+
+uniform float idle_inhale <
+    string label = "Tempo inspirando (% do ciclo)";
+    string widget_type = "slider";
+    float minimum = 20.000;
+    float maximum = 80.000;
+    float step = 1.000;
+> = 50.000;
+
+uniform float idle_body <
+    string label = "Movimento do tronco (%)";
+    string widget_type = "slider";
+    float minimum = 0.000;
+    float maximum = 80.000;
+    float step = 1.000;
+> = 66.000;
+
+float4 mainImage(VertData v_in) : TARGET
+{
+    float floor_level = (voice_threshold + 60.0) / 60.0;
+    float voice = max(audio_magnitude, audio_peak * 0.94);
+    float strength = smoothstep(floor_level, floor_level + 0.25, voice);
+    float lift = sin(frac(elapsed_time * bounce_speed) * 3.14159265);
+    lift *= lift;
+    // Store the envelope in a transparent corner of the expanded top margin.
+    float2 outPixel = (v_in.uv - uv_offset) / uv_pixel_interval;
+    float2 firstCenter = 0.5 * uv_pixel_interval / uv_scale;
+    float prior = previous_output.Sample(textureSampler, firstCenter).r;
+    float desired = shake_on ? strength : 0.0;
+    // 48 fps: 7 frames in, 17 frames out.
+    float envelope = prior + clamp(desired - prior, -0.058824, 0.142857);
+    if (outPixel.x < 1.0 && outPixel.y < 1.0)
+        return float4(envelope, 0.0, 0.0, 0.0);
+    float reaction = smoothstep(0.0, 1.0, envelope);
+    float jump = bounce_height * reaction * lift;
+    float landing = 1.0 - lift;
+    float compression = bounce_elasticity * reaction * landing * landing;
+    float quiet = 1.0 - reaction;
+    float phase = frac(elapsed_time / max(idle_period, 0.1));
+    float inhale = clamp(idle_inhale * 0.01, 0.2, 0.8);
+    float progress = min(phase / inhale, (1.0 - phase) / (1.0 - inhale));
+    float cycle = 0.5 - 0.5 * cos(3.14159265 * progress);
+    float breath = idle_on ? idle_height * uv_pixel_interval.y * quiet * cycle : 0.0;
+    float2 uv = v_in.uv;
+    uv.y += breath * (1.0 - smoothstep(idle_body * 0.01, 1.0, uv.y));
+    uv.y = 1.0 + (uv.y + jump * uv_pixel_interval.y - 1.0) / (1.0 - compression);
+    return image.Sample(textureSampler, uv);
+}

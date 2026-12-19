@@ -1,0 +1,46 @@
+[
+  {
+    "scaleY": 0.44117647409439087,
+    "visible": true,
+    "scaleX": 0.44038155674934387,
+    "source": "Image Reaction",
+    "rotation": 0.0,
+    "alignment": 5,
+    "x": 1643.0,
+    "scene": "Tela cheia",
+    "y": 838.0
+  },
+  {
+    "scaleY": 1.5479875802993774,
+    "visible": true,
+    "scaleX": 1.5484896898269653,
+    "source": "Image Reaction",
+    "rotation": 0.0,
+    "alignment": 5,
+    "x": 693.0,
+    "scene": "Gameplay",
+    "y": 1066.5
+  },
+  {
+    "scaleY": 0.5356037020683289,
+    "visible": true,
+    "scaleX": 0.535006582736969,
+    "source": "Image Reaction",
+    "rotation": 0.0,
+    "alignment": 5,
+    "x": 1542.0,
+    "scene": "Nightreign",
+    "y": 812.0
+  },
+  {
+    "scaleY": 0.38080495595932007,
+    "visible": true,
+    "scaleX": 0.38155803084373474,
+    "source": "Image Reaction 2",
+    "rotation": 0.0,
+    "alignment": 5,
+    "x": 1730.0,
+    "scene": "Bloodborne",
+    "y": 899.0
+  }
+]
