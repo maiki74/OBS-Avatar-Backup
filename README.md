@@ -34,6 +34,7 @@ O cache local associava o cabelo a um resgate de 100 pontos. Os 300 acima seguem
 - Os PNGs usados na restauração têm tela de 757 × 624 com 64 px transparentes de cada lado. `Originais/` guarda as artes anteriores de 629 × 624 para edição. Ao exportar uma nova arte, mantenha a tela e alinhe todas as camadas.
 - Para trocar imagens, selecione os arquivos nas propriedades da fonte ou dos scripts. Para editar shaders já instalados, use o ShaderFilter no OBS. Para reaplicar o backup editado, use uma coleção nova.
 - Os scripts usam atalhos do OBS para disparar as ações. As recompensas ficam desligadas até serem acionadas. A duração e os controles do cabelo e do Bonk ficam no painel do script do cabelo.
+- Para ajustar a velocidade do PetPet, edite `PERIOD` em `PetPet/simular.py` e execute `python PetPet/simular.py` com Pillow instalado. O script regenera `movimento.png` e mantém a duração de 7,2 s.
 - `Extras/Ciclo de visibilidade.lua` é um script opcional para alternar a visibilidade de fontes.
 
 ## Verificação
